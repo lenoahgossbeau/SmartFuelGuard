@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFuel Guard Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f7fa;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #081c33;
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+        }
+
+        .sidebar a:hover {
+            background-color: #0d2d50;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* KPI cards */
+        .card-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card-box:hover {
+            transform: translateY(-5px);
+        }
+
+        table {
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>SmartFuel Guard</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tanks.html">Tanks</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+        <a href="users.html">Users</a>
+        <a href="../index.html">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Topbar -->
+        <div class="topbar d-flex justify-content-between align-items-center">
+
+            <div>
+                <h3>Fuel Monitoring Dashboard</h3>
+                <p>Real-time monitoring system</p>
+            </div>
+
+            <div class="text-end">
+                <h6 id="datetime"></h6>
+                <p>Welcome Admin</p>
+            </div>
+
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="row g-3">
+
+            <div class="col-md-3">
+                <div class="card-box">
+                    <h5>Total Tanks</h5>
+                    <h2>12</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card-box">
+                    <h5>Normal Tanks</h5>
+                    <h2 class="text-success">8</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card-box">
+                    <h5>Critical Tanks</h5>
+                    <h2 class="text-danger">3</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card-box">
+                    <h5>Empty Tanks</h5>
+                    <h2 class="text-dark">1</h2>
+                </div>
+            </div>
+
+            <!-- Last Sensor Update -->
+            <div class="col-md-3">
+                <div class="card-box">
+                    <h5>Last Sensor Update</h5>
+                    <h2 class="text-primary">2 min ago</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tank Monitoring Table -->
+        <div class="mt-5">
+            <h4>Tank Monitoring Table</h4>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered bg-white">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tank ID</th>
+                            <th>Fuel Type</th>
+                            <th>Density</th>
+                            <th>Temperature</th>
+                            <th>Fuel Level</th>
+                            <th>Water</th>
+                            <th>Contaminant</th>
+                            <th>Status</th>
+                            <th>Alert Level</th>
+                            <th>Last Update</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>TK-001</td>
+                            <td>Diesel</td>
+                            <td>0.85</td>
+                            <td>45°C</td>
+                            <td>
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" style="width:70%">
+                                        70%
+                                    </div>
+                                </div>
+                            </td>
+                            <td>No</td>
+                            <td>Low</td>
+                            <td class="text-success">Normal</td>
+                            <td>Normal</td>
+                            <td>10:45 AM</td>
+                        </tr>
+
+                        <tr>
+                            <td>TK-002</td>
+                            <td>Diesel</td>
+                            <td>0.60</td>
+                            <td>52°C</td>
+                            <td>
+                                <div class="progress">
+                                    <div class="progress-bar bg-warning" style="width:15%">
+                                        15%
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Yes</td>
+                            <td>High</td>
+                            <td class="text-danger">Critical</td>
+                            <td>Emergency</td>
+                            <td>10:50 AM</td>
+                        </tr>
+
+                        <tr>
+                            <td>TK-003</td>
+                            <td>Petrol</td>
+                            <td>0.78</td>
+                            <td>39°C</td>
+                            <td>
+                                <div class="progress">
+                                    <div class="progress-bar bg-dark" style="width:100%">
+                                        Empty
+                                    </div>
+                                </div>
+                            </td>
+                            <td>No</td>
+                            <td>Medium</td>
+                            <td class="text-dark">Empty</td>
+                            <td>Critical</td>
+                            <td>11:00 AM</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <!-- Active Alerts -->
+        <div class="mt-5">
+            <h4>Active Alerts</h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="card bg-danger text-white p-3">
+                        <h5>TK-002</h5>
+                        <p>Water contamination detected</p>
+                        <small>Emergency Alert</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card bg-warning text-dark p-3">
+                        <h5>TK-004</h5>
+                        <p>Fuel level critically low</p>
+                        <small>Warning Alert</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white p-3">
+                        <h5>TK-003</h5>
+                        <p>Tank is empty</p>
+                        <small>Critical Alert</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Date and Time Script -->
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+
+            document.getElementById("datetime").innerHTML =
+                now.toLocaleDateString() + " | " +
+                now.toLocaleTimeString();
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+
+</body>
+</html>

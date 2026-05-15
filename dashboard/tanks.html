@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+        }
+
+        .container-box {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container container-box">
+
+        <h2 class="mb-4">Tank Management</h2>
+
+        <table class="table table-bordered table-striped bg-white">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Tank ID</th>
+                    <th>Fuel Type</th>
+                    <th>Density</th>
+                    <th>Temperature</th>
+                    <th>Fuel Level</th>
+                    <th>Water Detection</th>
+                    <th>Contaminant</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>TK-001</td>
+                    <td>Diesel</td>
+                    <td>0.85</td>
+                    <td>42°C</td>
+                    <td>70%</td>
+                    <td>No</td>
+                    <td>Low</td>
+                    <td class="text-success">Normal</td>
+                </tr>
+
+                <tr>
+                    <td>TK-002</td>
+                    <td>Diesel</td>
+                    <td>0.62</td>
+                    <td>55°C</td>
+                    <td>15%</td>
+                    <td>Yes</td>
+                    <td>High</td>
+                    <td class="text-danger">Critical</td>
+                </tr>
+
+                <tr>
+                    <td>TK-003</td>
+                    <td>Petrol</td>
+                    <td>0.75</td>
+                    <td>38°C</td>
+                    <td>0%</td>
+                    <td>No</td>
+                    <td>Medium</td>
+                    <td class="text-dark">Empty</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>
