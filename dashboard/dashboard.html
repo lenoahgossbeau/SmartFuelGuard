@@ -5,94 +5,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartFuel Guard Dashboard</title>
-
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: #f5f7fa;
-        }
+        body { margin: 0; padding: 0; background: #f5f7fa; }
 
-        /* Sidebar */
         .sidebar {
-            width: 250px;
-            height: 100vh;
-            background-color: #081c33;
-            color: white;
-            position: fixed;
-            padding-top: 20px;
+            width: 250px; height: 100vh;
+            background-color: #081c33; color: white;
+            position: fixed; padding-top: 20px;
         }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; }
+        .sidebar a { display: block; color: white; text-decoration: none; padding: 15px 20px; }
+        .sidebar a:hover { background-color: #0d2d50; }
 
-        .sidebar h2 {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+        .main-content { margin-left: 250px; padding: 20px; }
 
-        .sidebar a {
-            display: block;
-            color: white;
-            text-decoration: none;
-            padding: 15px 20px;
-        }
-
-        .sidebar a:hover {
-            background-color: #0d2d50;
-        }
-
-        /* Main content */
-        .main-content {
-            margin-left: 250px;
-            padding: 20px;
-        }
-
-        /* Topbar */
         .topbar {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+            background: white; padding: 20px; border-radius: 10px;
+            margin-bottom: 20px; box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
         }
-
-        /* KPI cards */
         .card-box {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            background: white; padding: 25px; border-radius: 15px;
+            text-align: center; box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
             transition: 0.3s;
         }
-
-        .card-box:hover {
-            transform: translateY(-5px);
-        }
-
-        table {
-            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .level-bar {
-            height: 8px;
-            border-radius: 5px;
-            margin-top: 5px;
-        }
-
-        .alert-card {
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            height: 100%;
-        }
+        .card-box:hover { transform: translateY(-5px); }
+        table { box-shadow: 0px 2px 8px rgba(0,0,0,0.1); }
+        .level-bar { height: 8px; border-radius: 5px; margin-top: 5px; }
+        .alert-card { border-radius: 10px; padding: 15px; margin-bottom: 15px; height: 100%; }
     </style>
 </head>
 
 <body>
 
-    <!-- Sidebar -->
     <div class="sidebar">
         <h2>SmartFuel Guard</h2>
         <a href="dashboard.html">Dashboard</a>
@@ -104,10 +50,8 @@
         <a href="../login.php">Logout</a>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content">
 
-        <!-- Topbar -->
         <div class="topbar d-flex justify-content-between align-items-center">
             <div>
                 <h3>Fuel Monitoring Dashboard</h3>
@@ -122,60 +66,35 @@
         <!-- KPI Cards -->
         <div class="row g-3">
             <div class="col-md-2">
-                <div class="card-box">
-                    <h5>Total Tanks</h5>
-                    <h2 id="totalTanks">--</h2>
-                </div>
+                <div class="card-box"><h5>Total Tanks</h5><h2 id="totalTanks">--</h2></div>
             </div>
             <div class="col-md-2">
-                <div class="card-box">
-                    <h5>Normal Tanks</h5>
-                    <h2 id="normalTanks" class="text-success">--</h2>
-                </div>
+                <div class="card-box"><h5>Normal Tanks</h5><h2 id="normalTanks" class="text-success">--</h2></div>
             </div>
             <div class="col-md-2">
-                <div class="card-box">
-                    <h5>Critical Tanks</h5>
-                    <h2 id="criticalTanks" class="text-danger">--</h2>
-                </div>
+                <div class="card-box"><h5>Critical Tanks</h5><h2 id="criticalTanks" class="text-danger">--</h2></div>
             </div>
             <div class="col-md-2">
-                <div class="card-box">
-                    <h5>Empty Tanks</h5>
-                    <h2 id="emptyTanks" class="text-dark">--</h2>
-                </div>
+                <div class="card-box"><h5>Empty Tanks</h5><h2 id="emptyTanks" class="text-dark">--</h2></div>
             </div>
             <div class="col-md-2">
-                <div class="card-box">
-                    <h5>Active Alerts</h5>
-                    <h2 id="activeAlerts" class="text-warning">--</h2>
-                </div>
+                <div class="card-box"><h5>Active Alerts</h5><h2 id="activeAlerts" class="text-warning">--</h2></div>
             </div>
             <div class="col-md-2">
-                <div class="card-box">
-                    <h5>Last Update</h5>
-                    <h2 id="lastUpdate" class="text-primary">--</h2>
-                </div>
+                <div class="card-box"><h5>Last Update</h5><h2 id="lastUpdate" class="text-primary" style="font-size:1rem;">--</h2></div>
             </div>
         </div>
 
-        <!-- Tank Monitoring Table -->
+        <!-- Tank Table -->
         <div class="mt-5">
             <h4>Tank Monitoring Table</h4>
             <div class="table-responsive">
                 <table class="table table-striped table-bordered bg-white">
                     <thead class="table-dark">
                         <tr>
-                            <th>Tank ID</th>
-                            <th>Fuel Type</th>
-                            <th>Density</th>
-                            <th>Temperature</th>
-                            <th>Fuel Level</th>
-                            <th>Water</th>
-                            <th>Contaminant</th>
-                            <th>Status</th>
-                            <th>Alert Level</th>
-                            <th>Last Update</th>
+                            <th>Tank ID</th><th>Fuel Type</th><th>Density</th>
+                            <th>Temperature</th><th>Fuel Level</th><th>Water</th>
+                            <th>Contaminant</th><th>Status</th><th>Alert Level</th><th>Last Update</th>
                         </tr>
                     </thead>
                     <tbody id="tanksTableBody">
@@ -196,46 +115,57 @@
     </div>
 
     <script>
-        // Fonction pour charger les données depuis l'API
         async function loadDashboardData() {
             try {
-                const response = await fetch('/backend/dashboard/api.php');
+                const response = await fetch('/SmartFuel/SmartFuel/backend/dashboard/dashboard_data.php');
+
+                // FIX: If session expired (401), redirect to login instead of crashing
+                if (response.status === 401) {
+                    window.location.href = '/SmartFuel/SmartFuel/login.php?reason=session_expired';
+                    return;
+                }
+
+                // FIX: If server error (500), show message instead of crashing
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+
                 const data = await response.json();
 
-                // Mettre à jour les KPI
-                document.getElementById('totalTanks').textContent = data.kpis.total_tanks;
-                document.getElementById('normalTanks').textContent = data.kpis.normal_tanks;
-                document.getElementById('criticalTanks').textContent = data.kpis.critical_tanks;
-                document.getElementById('emptyTanks').textContent = data.kpis.empty_tanks;
-                document.getElementById('activeAlerts').textContent = data.kpis.active_alerts;
-                document.getElementById('lastUpdate').textContent = data.kpis.last_update || 'No data';
+                // FIX: If PHP returned a JSON error object, show it clearly
+                if (data.error) {
+                    throw new Error(data.error);
+                }
 
-                // Mettre à jour le tableau des tanks
+                // Update KPIs
+                document.getElementById('totalTanks').textContent    = data.kpis.total_tanks;
+                document.getElementById('normalTanks').textContent   = data.kpis.normal_tanks;
+                document.getElementById('criticalTanks').textContent = data.kpis.critical_tanks;
+                document.getElementById('emptyTanks').textContent    = data.kpis.empty_tanks;
+                document.getElementById('activeAlerts').textContent  = data.kpis.active_alerts;
+                document.getElementById('lastUpdate').textContent    = data.kpis.last_update || 'No data';
+
+                // Update tank table
                 const tbody = document.getElementById('tanksTableBody');
-                if (data.tanks.length === 0) {
+                if (!data.tanks || data.tanks.length === 0) {
                     tbody.innerHTML = '<tr><td colspan="10" class="text-center">No tank data</td></tr>';
                 } else {
                     tbody.innerHTML = data.tanks.map(tank => {
-                        // Classe de couleur pour le niveau
+                        const level = parseFloat(tank.level) || 0;
+
                         let levelClass = 'bg-success';
-                        if (tank.level <= 0) levelClass = 'bg-dark';
-                        else if (tank.level < 10) levelClass = 'bg-danger';
-                        else if (tank.level < 25) levelClass = 'bg-warning';
+                        if (level <= 0)       levelClass = 'bg-dark';
+                        else if (level < 10)  levelClass = 'bg-danger';
+                        else if (level < 25)  levelClass = 'bg-warning';
 
-                        // Statut
-                        let statusClass = tank.status === 'Critical' ? 'text-danger' : 'text-success';
+                        const statusClass = tank.status === 'Critical' ? 'text-danger' : 'text-success';
+                        const waterDisplay = parseFloat(tank.water) > 0.5 ? '⚠️ Yes' : 'No';
 
-                        // Eau détectée
-                        let waterDisplay = tank.water > 0.5 ? '⚠️ Yes' : 'No';
-
-                        // Badge d'alerte
-                        let alertBadge = '';
-                        if (tank.water > 2 || tank.contaminant > 5) {
+                        let alertBadge = '<span class="badge bg-success">Normal</span>';
+                        if (parseFloat(tank.water) > 2 || parseFloat(tank.contaminant) > 5) {
                             alertBadge = '<span class="badge bg-danger">Critical</span>';
-                        } else if (tank.level < 25) {
+                        } else if (level < 25) {
                             alertBadge = '<span class="badge bg-warning">Warning</span>';
-                        } else {
-                            alertBadge = '<span class="badge bg-success">Normal</span>';
                         }
 
                         return `
@@ -245,56 +175,55 @@
                                 <td>${tank.density || '--'}</td>
                                 <td>${tank.temperature || '--'}°C</td>
                                 <td>
-                                    ${tank.level || 0}%
-                                    <div class="level-bar ${levelClass}" style="width: ${Math.min(100, tank.level || 0)}%"></div>
+                                    ${level}%
+                                    <div class="level-bar ${levelClass}" style="width:${Math.min(100, level)}%"></div>
                                 </td>
                                 <td>${waterDisplay} (${tank.water || 0}%)</td>
                                 <td>${tank.contaminant || 0}%</td>
                                 <td class="${statusClass}"><strong>${tank.status || 'Unknown'}</strong></td>
                                 <td>${alertBadge}</td>
                                 <td>${tank.created_at ? new Date(tank.created_at).toLocaleString() : '--'}</td>
-                            </tr>
-                        `;
+                            </tr>`;
                     }).join('');
                 }
 
-                // Mettre à jour les alertes
+                // Update alerts
                 const alertsDiv = document.getElementById('alertsContainer');
-                if (data.alerts.length === 0) {
-                    alertsDiv.innerHTML = '<div class="col-12 text-center"><div class="alert alert-success">No active alerts</div></div>';
+                if (!data.alerts || data.alerts.length === 0) {
+                    alertsDiv.innerHTML = '<div class="col-12"><div class="alert alert-success">No active alerts</div></div>';
                 } else {
                     alertsDiv.innerHTML = data.alerts.map(alert => {
-                        let bgClass = (alert.alert_level === 'Critical' || alert.alert_level === 'Emergency') 
-                            ? 'bg-danger text-white' 
-                            : 'bg-warning text-dark';
+                        const bgClass = ['Critical','Emergency'].includes(alert.alert_level)
+                            ? 'bg-danger text-white' : 'bg-warning text-dark';
                         return `
                             <div class="col-md-4">
                                 <div class="alert-card ${bgClass}">
                                     <h5>${alert.tank_id}</h5>
                                     <p>${alert.alert_message}</p>
-                                    <small>${alert.alert_level} - ${new Date(alert.created_at).toLocaleString()}</small>
+                                    <small>${alert.alert_level} — ${new Date(alert.created_at).toLocaleString()}</small>
                                 </div>
-                            </div>
-                        `;
+                            </div>`;
                     }).join('');
                 }
+
             } catch (error) {
-                console.error('Erreur:', error);
-                document.getElementById('tanksTableBody').innerHTML = '<tr><td colspan="10" class="text-center text-danger">Error loading data</td></tr>';
+                console.error('Dashboard error:', error.message);
+                document.getElementById('tanksTableBody').innerHTML =
+                    `<tr><td colspan="10" class="text-center text-danger">
+                        Error loading data: ${error.message}
+                    </td></tr>`;
             }
         }
 
-        // Date et heure
         function updateDateTime() {
             const now = new Date();
-            document.getElementById("datetime").innerHTML = now.toLocaleDateString() + " | " + now.toLocaleTimeString();
+            document.getElementById('datetime').innerHTML =
+                now.toLocaleDateString() + ' | ' + now.toLocaleTimeString();
         }
 
-        // Actualisation automatique toutes les 30 secondes
         setInterval(updateDateTime, 1000);
         setInterval(loadDashboardData, 30000);
-        
-        // Chargement initial
+
         updateDateTime();
         loadDashboardData();
     </script>

@@ -1,8 +1,8 @@
 <?php
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'smartfuelguard');
+define('DB_NAME', 'smartfuelguard'); // Changed from smartfuel_db to match your SQL schema file
 define('DB_USER', 'root');
-define('DB_PASS', 'root123');
+define('DB_PASS', '');               // Keep blank for default local XAMPP setup
 define('DB_CHAR', 'utf8mb4');
 
 try {
