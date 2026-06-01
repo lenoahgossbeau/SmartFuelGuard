@@ -117,7 +117,7 @@
     <script>
         async function loadDashboardData() {
             try {
-                const response = await fetch('/SmartFuel/SmartFuel/backend/dashboard/dashboard_data.php');
+                const response = await fetch('/SmartFuel/backend/dashboard/dashboard_data.php'); // changed /SmartFuel/SmartFuel/backend/dashboard/dashboard_data.php to /SmartFuel/backend/dashboard/dashboard_data.php
 
                 // FIX: If session expired (401), redirect to login instead of crashing
                 if (response.status === 401) {
