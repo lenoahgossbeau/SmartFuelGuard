@@ -4,60 +4,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings</title>
+    <title>SmartFuel Guard - Settings</title>
 
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f7fa;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #081c33;
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+        }
+
+        .sidebar a:hover {
+            background-color: #0d2d50;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .settings-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .threshold-input {
+            width: 120px;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .btn-save {
+            margin-top: 10px;
+        }
+    </style>
 </head>
 
-<body style="background:#f5f7fa;">
+<body>
 
-    <div class="container mt-5">
+    <!-- Sidebar -->
+    <div class="sidebar">
+    <!-- Logo Spirit of Innovation -->
+    <div style="text-align: center; padding: 20px 0 10px 0; border-bottom: 1px solid #0d2d50;">
+        <img src="assets/spirit_logo.jpeg" alt="Spirit of Innovation" style="width: 120px; border-radius: 15px;">
+        <div style="font-size: 12px; margin-top: 5px; color: #ffd700;">INCHTECHS</div>
+    </div>
+        <h2>SmartFuel Guard</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tanks.html">Tanks</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+        <a href="users.html">Users</a>
+        <a href="../logout.php">Logout</a>
+    </div>
 
-        <h2>System Threshold Settings</h2>
+    <!-- Main Content -->
+    <div class="main-content">
 
-        <div class="card p-4 mt-4">
-
-            <form>
-
-                <div class="mb-3">
-                    <label>Minimum Density</label>
-                    <input type="number" class="form-control" placeholder="Enter minimum density">
-                </div>
-
-                <div class="mb-3">
-                    <label>Maximum Density</label>
-                    <input type="number" class="form-control" placeholder="Enter maximum density">
-                </div>
-
-                <div class="mb-3">
-                    <label>Maximum Temperature</label>
-                    <input type="number" class="form-control" placeholder="Enter max temperature">
-                </div>
-
-                <div class="mb-3">
-                    <label>Minimum Fuel Level</label>
-                    <input type="number" class="form-control" placeholder="Enter minimum fuel level">
-                </div>
-
-                <div class="mb-3">
-                    <label>Maximum Water Level</label>
-                    <input type="number" class="form-control" placeholder="Enter maximum water level">
-                </div>
-
-                <div class="mb-3">
-                    <label>Maximum Contaminant Level</label>
-                    <input type="number" class="form-control" placeholder="Enter max contaminant level">
-                </div>
-
-                <button class="btn btn-primary">
-                    Save Settings
-                </button>
-
-            </form>
-
+        <!-- Topbar -->
+        <div class="topbar d-flex justify-content-between align-items-center">
+            <div>
+                <h3>System Settings</h3>
+                <p>Configure alert thresholds and system parameters</p>
+            </div>
+            <div class="text-end">
+                <h6 id="datetime"></h6>
+                <p>Welcome <span id="username">Admin</span></p>
+            </div>
         </div>
 
+        <!-- Alert Thresholds -->
+        <div class="settings-card">
+            <h4>⚠️ Alert Thresholds</h4>
+            <p class="text-muted">Configure values that trigger alerts when exceeded</p>
+            <hr>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Min Density (kg/m³)</label>
+                    <input type="number" id="minDensity" class="form-control threshold-input" step="1" value="820">
+                    <small class="text-muted">Below this → Suspicious Density</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Max Density (kg/m³)</label>
+                    <input type="number" id="maxDensity" class="form-control threshold-input" step="1" value="850">
+                    <small class="text-muted">Above this → Suspicious Density</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Max Temperature (°C)</label>
+                    <input type="number" id="maxTemp" class="form-control threshold-input" step="1" value="50">
+                    <small class="text-muted">Above this → High Temperature Alert</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Min Fuel Level (%)</label>
+                    <input type="number" id="minLevel" class="form-control threshold-input" step="1" value="15">
+                    <small class="text-muted">Below this → Low Fuel Alert</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Max Water Content (%)</label>
+                    <input type="number" id="maxWater" class="form-control threshold-input" step="0.1" value="2">
+                    <small class="text-muted">Above this → Water Contamination Alert</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Max Contaminant (%)</label>
+                    <input type="number" id="maxContaminant" class="form-control threshold-input" step="0.5" value="5">
+                    <small class="text-muted">Above this → High Contaminant Alert</small>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-save" onclick="saveThresholds()">💾 Save Thresholds</button>
+            <button class="btn btn-secondary btn-save" onclick="resetThresholds()">⟳ Reset to Default</button>
+        </div>
+
+        <!-- System Configuration -->
+        <div class="settings-card">
+            <h4>⚙️ System Configuration</h4>
+            <p class="text-muted">General system settings</p>
+            <hr>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Refresh Interval (seconds)</label>
+                    <input type="number" id="refreshInterval" class="form-control" value="30">
+                    <small class="text-muted">Dashboard auto-refresh frequency</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Email Notifications</label>
+                    <select id="emailNotifications" class="form-select">
+                        <option value="enabled">Enabled</option>
+                        <option value="disabled">Disabled</option>
+                    </select>
+                    <small class="text-muted">Send alerts via email</small>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-save mt-3" onclick="saveSystemConfig()">💾 Save System Config</button>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="alert alert-success" style="display: none; position: fixed; top: 20px; right: 20px; z-index: 9999;">
+            Settings saved successfully!
+        </div>
     </div>
+
+    <script>
+        // Load saved thresholds from localStorage
+        function loadThresholds() {
+            const saved = localStorage.getItem('fuel_thresholds');
+            if (saved) {
+                const thresholds = JSON.parse(saved);
+                document.getElementById('minDensity').value = thresholds.minDensity || 820;
+                document.getElementById('maxDensity').value = thresholds.maxDensity || 850;
+                document.getElementById('maxTemp').value = thresholds.maxTemp || 50;
+                document.getElementById('minLevel').value = thresholds.minLevel || 15;
+                document.getElementById('maxWater').value = thresholds.maxWater || 2;
+                document.getElementById('maxContaminant').value = thresholds.maxContaminant || 5;
+            }
+        }
+
+        // Save thresholds
+        function saveThresholds() {
+            const thresholds = {
+                minDensity: parseFloat(document.getElementById('minDensity').value),
+                maxDensity: parseFloat(document.getElementById('maxDensity').value),
+                maxTemp: parseFloat(document.getElementById('maxTemp').value),
+                minLevel: parseFloat(document.getElementById('minLevel').value),
+                maxWater: parseFloat(document.getElementById('maxWater').value),
+                maxContaminant: parseFloat(document.getElementById('maxContaminant').value)
+            };
+            
+            localStorage.setItem('fuel_thresholds', JSON.stringify(thresholds));
+            showNotification('Thresholds saved successfully!');
+            
+            // Afficher dans la console pour debug
+            console.log('Thresholds saved:', thresholds);
+        }
+
+        // Reset to default
+        function resetThresholds() {
+            document.getElementById('minDensity').value = 820;
+            document.getElementById('maxDensity').value = 850;
+            document.getElementById('maxTemp').value = 50;
+            document.getElementById('minLevel').value = 15;
+            document.getElementById('maxWater').value = 2;
+            document.getElementById('maxContaminant').value = 5;
+            
+            saveThresholds();
+        }
+
+        // Load system config
+        function loadSystemConfig() {
+            const saved = localStorage.getItem('system_config');
+            if (saved) {
+                const config = JSON.parse(saved);
+                document.getElementById('refreshInterval').value = config.refreshInterval || 30;
+                document.getElementById('emailNotifications').value = config.emailNotifications || 'enabled';
+            }
+        }
+
+        // Save system config
+        function saveSystemConfig() {
+            const config = {
+                refreshInterval: parseInt(document.getElementById('refreshInterval').value),
+                emailNotifications: document.getElementById('emailNotifications').value
+            };
+            
+            localStorage.setItem('system_config', JSON.stringify(config));
+            showNotification('System configuration saved!');
+            
+            console.log('System config saved:', config);
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Date and time
+        function updateDateTime() {
+            document.getElementById("datetime").innerHTML = new Date().toLocaleString();
+        }
+
+        // Initial load
+        loadThresholds();
+        loadSystemConfig();
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
 
 </body>
 </html>

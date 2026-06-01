@@ -4,57 +4,288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Users Management</title>
+    <title>SmartFuel Guard - Users</title>
 
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f7fa;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #081c33;
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+        }
+
+        .sidebar a:hover {
+            background-color: #0d2d50;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .user-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .modal-header {
+            background-color: #081c33;
+            color: white;
+        }
+
+        .btn-add {
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
 
-<body style="background:#f5f7fa;">
+<body>
 
-    <div class="container mt-5">
+    <!-- Sidebar -->
+    <div class="sidebar">
+    <!-- Logo Spirit of Innovation -->
+    <div style="text-align: center; padding: 20px 0 10px 0; border-bottom: 1px solid #0d2d50;">
+        <img src="assets/spirit_logo.jpeg" alt="Spirit of Innovation" style="width: 120px; border-radius: 15px;">
+        <div style="font-size: 12px; margin-top: 5px; color: #ffd700;">INCHTECHS</div>
+    </div>
+        <h2>SmartFuel Guard</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tanks.html">Tanks</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+        <a href="users.html">Users</a>
+        <a href="../logout.php">Logout</a>
+    </div>
 
-        <h2>User Management</h2>
+    <!-- Main Content -->
+    <div class="main-content">
 
-        <button class="btn btn-primary mb-3">
-            Add New User
+        <!-- Topbar -->
+        <div class="topbar d-flex justify-content-between align-items-center">
+            <div>
+                <h3>User Management</h3>
+                <p>Manage system administrators and operators</p>
+            </div>
+            <div class="text-end">
+                <h6 id="datetime"></h6>
+                <p>Welcome <span id="username">Admin</span></p>
+            </div>
+        </div>
+
+        <!-- Add User Button -->
+        <button class="btn btn-primary btn-add" data-bs-toggle="modal" data-bs-target="#addUserModal">
+            + Add New User
         </button>
 
-        <table class="table table-bordered table-striped bg-white">
-
-            <thead class="table-dark">
-                <tr>
-                    <th>Full Name</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <td>Admin User</td>
-                    <td>admin@smartfuel.com</td>
-                    <td>Administrator</td>
-                    <td>
-                        <button class="btn btn-warning btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>Operator User</td>
-                    <td>operator@smartfuel.com</td>
-                    <td>Operator</td>
-                    <td>
-                        <button class="btn btn-warning btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-            </tbody>
-
-        </table>
-
+        <!-- Users Table -->
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered bg-white">
+                <thead class="table-dark">
+                    <tr>
+                        <th>User ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr><td colspan="5" class="text-center">Loading users...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
+
+    <!-- Add User Modal -->
+    <div class="modal fade" id="addUserModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New User</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="newFullname" class="form-control" placeholder="John Doe">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="newEmail" class="form-control" placeholder="user@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="newPassword" class="form-control" placeholder="********">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Role</label>
+                        <select id="newRole" class="form-select">
+                            <option value="operator">Operator</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="addUser()">Add User</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="alert alert-success" style="display: none; position: fixed; top: 20px; right: 20px; z-index: 9999;">
+        Operation completed successfully!
+    </div>
+
+    <script>
+        // Load users from localStorage or API
+        let users = [];
+
+        function loadUsers() {
+            // Check if users exist in localStorage
+            const savedUsers = localStorage.getItem('system_users');
+            if (savedUsers) {
+                users = JSON.parse(savedUsers);
+            } else {
+                // Default users
+                users = [
+                    { id: 1, fullname: 'Admin User', email: 'admin@smartfuelguard.com', role: 'admin', password: 'admin123' },
+                    { id: 2, fullname: 'John Operator', email: 'operator@smartfuelguard.com', role: 'operator', password: 'operator123' }
+                ];
+                saveUsers();
+            }
+            displayUsers();
+        }
+
+        function saveUsers() {
+            localStorage.setItem('system_users', JSON.stringify(users));
+        }
+
+        function displayUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center">No users found</td></tr>';
+            } else {
+                tbody.innerHTML = users.map(user => `
+                    <tr>
+                        <td>${user.id}</td>
+                        <td><strong>${user.fullname}</strong></td>
+                        <td>${user.email}</td>
+                        <td><span class="badge ${user.role === 'admin' ? 'bg-danger' : 'bg-info'}">${user.role}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" onclick="deleteUser(${user.id})">Delete</button>
+                         </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function addUser() {
+            const fullname = document.getElementById('newFullname').value;
+            const email = document.getElementById('newEmail').value;
+            const password = document.getElementById('newPassword').value;
+            const role = document.getElementById('newRole').value;
+
+            if (!fullname || !email || !password) {
+                showNotification('Please fill all fields', 'danger');
+                return;
+            }
+
+            const newId = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;
+            
+            users.push({
+                id: newId,
+                fullname: fullname,
+                email: email,
+                password: password,
+                role: role
+            });
+
+            saveUsers();
+            displayUsers();
+            
+            // Clear form
+            document.getElementById('newFullname').value = '';
+            document.getElementById('newEmail').value = '';
+            document.getElementById('newPassword').value = '';
+            
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addUserModal'));
+            modal.hide();
+            
+            showNotification('User added successfully!');
+        }
+
+        function deleteUser(id) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                users = users.filter(user => user.id !== id);
+                saveUsers();
+                displayUsers();
+                showNotification('User deleted successfully!');
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `alert alert-${type}`;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        function updateDateTime() {
+            document.getElementById("datetime").innerHTML = new Date().toLocaleString();
+        }
+
+        // Initialize
+        loadUsers();
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

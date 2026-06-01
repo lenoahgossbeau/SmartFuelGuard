@@ -4,153 +4,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reports</title>
+    <title>SmartFuel Guard - Reports</title>
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <style>
         body {
+            margin: 0;
+            padding: 0;
             background: #f5f7fa;
         }
 
-        .report-box {
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #081c33;
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+        }
+
+        .sidebar a:hover {
+            background-color: #0d2d50;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        /* Topbar */
+        .topbar {
             background: white;
             padding: 20px;
             border-radius: 10px;
-            margin-top: 20px;
+            margin-bottom: 20px;
             box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .report-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            background-color: #f8f9fa;
+        }
+
+        .btn-export {
+            margin-top: 20px;
         }
     </style>
 </head>
 
 <body>
 
-<div class="container mt-4">
-
-    <h2>Fuel Reports & Statistics</h2>
-
-    <!-- KPI Cards -->
-    <div class="row">
-
-        <div class="col-md-6">
-            <div class="report-box">
-                <h4>Total Fuel Consumption</h4>
-                <h1>2,500 Liters</h1>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="report-box">
-                <h4>Total Alerts This Month</h4>
-                <h1>18 Alerts</h1>
-            </div>
-        </div>
-
+    <!-- Sidebar -->
+    <div class="sidebar">
+    <!-- Logo Spirit of Innovation -->
+    <div style="text-align: center; padding: 20px 0 10px 0; border-bottom: 1px solid #0d2d50;">
+        <img src="assets/spirit_logo.jpeg" alt="Spirit of Innovation" style="width: 120px; border-radius: 15px;">
+        <div style="font-size: 12px; margin-top: 5px; color: #ffd700;">INCHTECHS</div>
+    </div>
+        <h2>SmartFuel Guard</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tanks.html">Tanks</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+        <a href="users.html">Users</a>
+        <a href="../logout.php">Logout</a>
     </div>
 
-    <!-- Charts -->
-    <div class="row">
+    <!-- Main Content -->
+    <div class="main-content">
 
-        <div class="col-md-6">
-            <div class="report-box">
-                <h4>Fuel Consumption Chart</h4>
-                <canvas id="fuelChart"></canvas>
+        <!-- Topbar -->
+        <div class="topbar d-flex justify-content-between align-items-center">
+            <div>
+                <h3>Reports & Analytics</h3>
+                <p>Generate and export fuel quality reports</p>
+            </div>
+            <div class="text-end">
+                <h6 id="datetime"></h6>
+                <p>Welcome <span id="username">Admin</span></p>
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="report-box">
-                <h4>Alerts Chart</h4>
-                <canvas id="alertChart"></canvas>
+        <!-- Report Cards -->
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="report-card" onclick="generateReport('daily')">
+                    <h4>📊 Daily Report</h4>
+                    <p>View fuel quality summary for today</p>
+                    <small class="text-muted">Last 24 hours data</small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="report-card" onclick="generateReport('weekly')">
+                    <h4>📈 Weekly Report</h4>
+                    <p>Weekly fuel consumption and quality trends</p>
+                    <small class="text-muted">Last 7 days</small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="report-card" onclick="generateReport('monthly')">
+                    <h4>📉 Monthly Report</h4>
+                    <p>Monthly performance and alert history</p>
+                    <small class="text-muted">Last 30 days</small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="report-card" onclick="generateReport('custom')">
+                    <h4>⚙️ Custom Report</h4>
+                    <p>Select custom date range</p>
+                    <small class="text-muted">Choose start and end date</small>
+                </div>
             </div>
         </div>
 
+        <!-- Report Preview -->
+        <div class="mt-4" id="reportPreview" style="display: none;">
+            <h4>Report Preview</h4>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered bg-white">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tank ID</th>
+                            <th>Fuel Type</th>
+                            <th>Avg Density</th>
+                            <th>Avg Temp</th>
+                            <th>Avg Level</th>
+                            <th>Alerts Count</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTableBody">
+                        <tr><td colspan="7" class="text-center">Select a report type to generate...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn btn-success btn-export" onclick="exportToCSV()">📥 Export to CSV</button>
+        </div>
     </div>
 
-    <!-- Historical Table -->
-    <div class="report-box mt-4">
-        <h4>Historical Report</h4>
+    <script>
+        let currentReportData = [];
 
-        <table class="table table-bordered">
+        async function generateReport(type) {
+            try {
+                const response = await fetch('/backend/dashboard/api.php');
+                const data = await response.json();
+                
+                currentReportData = data.tanks.map(tank => ({
+                    tank_id: tank.tank_id,
+                    fuel_type: tank.type,
+                    avg_density: tank.density,
+                    avg_temp: tank.temperature,
+                    avg_level: tank.level,
+                    alerts_count: data.alerts.filter(a => a.tank_id === tank.tank_id).length,
+                    status: tank.status
+                }));
 
-            <thead class="table-dark">
-                <tr>
-                    <th>Date</th>
-                    <th>Fuel Used</th>
-                    <th>Alerts Generated</th>
-                </tr>
-            </thead>
+                const tbody = document.getElementById('reportTableBody');
+                tbody.innerHTML = currentReportData.map(tank => `
+                    <tr>
+                        <td><strong>${tank.tank_id}</strong></td>
+                        <td>${tank.fuel_type}</td>
+                        <td>${tank.avg_density}</td>
+                        <td>${tank.avg_temp}°C</td>
+                        <td>${tank.avg_level}%</td>
+                        <td>${tank.alerts_count}</td>
+                        <td class="${tank.status === 'Critical' ? 'text-danger' : 'text-success'}">
+                            <strong>${tank.status}</strong>
+                        </td>
+                    </tr>
+                `).join('');
 
-            <tbody>
-                <tr>
-                    <td>10 May 2026</td>
-                    <td>500 Liters</td>
-                    <td>3</td>
-                </tr>
-
-                <tr>
-                    <td>11 May 2026</td>
-                    <td>700 Liters</td>
-                    <td>5</td>
-                </tr>
-
-                <tr>
-                    <td>12 May 2026</td>
-                    <td>1300 Liters</td>
-                    <td>10</td>
-                </tr>
-            </tbody>
-
-        </table>
-    </div>
-
-</div>
-
-<script>
-    // Fuel Chart
-    const fuelCtx = document.getElementById('fuelChart');
-
-    new Chart(fuelCtx, {
-        type: 'bar',
-        data: {
-            labels: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            datasets: [{
-                label: 'Fuel Consumption (Liters)',
-                data: [500, 700, 600, 900, 800],
-                backgroundColor: [
-                    '#0d6efd',
-                    '#198754',
-                    '#ffc107',
-                    '#dc3545',
-                    '#6f42c1'
-                ]
-            }]
+                document.getElementById('reportPreview').style.display = 'block';
+                
+                // Message de confirmation
+                const reportName = {
+                    'daily': 'Daily Report',
+                    'weekly': 'Weekly Report',
+                    'monthly': 'Monthly Report',
+                    'custom': 'Custom Report'
+                }[type];
+                
+                alert(`${reportName} generated successfully!`);
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Error generating report');
+            }
         }
-    });
 
-    // Alert Chart
-    const alertCtx = document.getElementById('alertChart');
+        function exportToCSV() {
+            if (currentReportData.length === 0) {
+                alert('No data to export');
+                return;
+            }
 
-    new Chart(alertCtx, {
-        type: 'pie',
-        data: {
-            labels: ['Low Fuel', 'Empty Tank', 'Water Contamination', 'High Temperature'],
-            datasets: [{
-                data: [5, 3, 4, 6],
-                backgroundColor: [
-                    '#ffc107',
-                    '#212529',
-                    '#dc3545',
-                    '#0dcaf0'
-                ]
-            }]
+            // Headers
+            let csv = "Tank ID,Fuel Type,Avg Density,Avg Temperature,Avg Level,Alerts Count,Status\n";
+            
+            // Data rows
+            currentReportData.forEach(tank => {
+                csv += `${tank.tank_id},${tank.fuel_type},${tank.avg_density},${tank.avg_temp},${tank.avg_level},${tank.alerts_count},${tank.status}\n`;
+            });
+
+            // Download file
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `fuel_report_${new Date().toISOString().slice(0,19)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            alert('Report exported successfully!');
         }
-    });
-</script>
+
+        function updateDateTime() {
+            document.getElementById("datetime").innerHTML = new Date().toLocaleString();
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
 
 </body>
 </html>
