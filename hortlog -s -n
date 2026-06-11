@@ -1,0 +1,20 @@
+* [33m844354f[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m Ajout du logo Spirit of Innovation (INCHTECHS) sur toutes les pages
+*   [33m6066a6d[m Merge pull request #1 from Anwi-Jennifer78/dashboard_data-patch-1
+[32m|[m[33m\[m  
+[32m|[m * [33m31ba78e[m changed the directory of the dashboard_data.php file to match project folder heirachy
+* [33m|[m [33m03b0ef2[m Ajout de la sauvegarde complète de la base de données
+[33m|[m[33m/[m  
+* [33md9c1690[m Mise à jour README et manuel utilisateur
+* [33m3038185[m Ajout README avec mention contribution frontend
+* [33m5dc766c[m fix(frontend): update API endpoints and data routing for tanks and alerts pages
+* [33m237ea22[m Fix dashboard 500 error, update local db config, and fix schema field mismatch
+* [33m6b877ce[m Nettoyage: suppression des fichiers temporaires de test
+*   [33m9b2193c[m Merge branch 'main' of https://github.com/Anwi-Jennifer78/SmartFuel
+[34m|[m[35m\[m  
+[34m|[m * [33m664bc84[m Add backend folder with dashboard and modules from smartfuelguard_backend
+* [35m|[m [33m3dc498c[m État actuel: Projet SmartFuel Guard - API avec BOM à corriger
+[35m|[m[35m/[m  
+*   [33m8cfcf8d[m Merge branch 'main' of https://github.com/Anwi-Jennifer78/SmartFuel
+[36m|[m[1;31m\[m  
+[36m|[m * [33m2594084[m new commit
+* [33m2199d41[m Frontend SmartFuel completed
